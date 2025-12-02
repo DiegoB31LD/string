@@ -1,0 +1,37 @@
+#include <iostream>
+#include <string>
+using namespace std;
+void capitalizar(string &texto) {
+    bool nuevaPalabra = true;  
+
+    for (int i = 0; i < texto.size(); i++) {
+        if (texto[i] == ' ') {
+            nuevaPalabra = true;   
+        }
+        else {
+            if (nuevaPalabra) {
+                
+                if (texto[i] >= 'a' && texto[i] <= 'z') {
+                    texto[i] = texto[i] - 32;  
+                }
+                nuevaPalabra = false;
+            }
+        }
+    }
+}
+void mostrar(const string& texto) {
+    cout << "Salida: " << texto << endl;
+}
+
+int main() {
+    string cadena;
+
+    cout << "Ingrese un texto: ";
+    getline(cin, cadena);
+
+    capitalizar(cadena);   
+
+    mostrar(cadena);      
+
+    return 0;
+}

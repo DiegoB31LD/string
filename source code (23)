@@ -1,0 +1,33 @@
+#include <iostream>
+#include <string>
+using namespace std;
+string invertirCadena(string texto) {
+    string invertida = "";
+    for (int i = texto.size() - 1; i >= 0; i--) {
+        invertida += texto[i];
+    }
+
+    return invertida;
+}
+void mostrarResultados(const string &original, const string &invertida) {
+    cout << "Original: " << original << endl;
+    cout << "Invertida: " << invertida << endl;
+
+    if (original == invertida)
+        cout << "La palabra es capicua." << endl;
+    else
+        cout << "La palabra NO es capicua." << endl;
+}
+
+int main() {
+    string palabra;
+
+    cout << "Ingrese una palabra: ";
+    cin >> palabra;
+
+    string invertida = invertirCadena(palabra);
+
+    mostrarResultados(palabra, invertida);
+
+    return 0;
+}

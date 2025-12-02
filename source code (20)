@@ -1,0 +1,31 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+string aMayusculas(const string& texto) {
+    string resultado = texto;
+
+    for (int i = 0; i < resultado.size(); i++) {
+        char c = resultado[i];
+
+        
+        if (c >= 'a' && c <= 'z') {
+            resultado[i] = c - 32;   
+        }
+    }
+
+    return resultado;
+}
+
+int main() {
+    string entrada;
+
+    cout << "Ingrese texto: ";
+    getline(cin, entrada);
+
+    string salida = aMayusculas(entrada);
+
+    cout << "Texto en mayusculas:\n" << salida << endl;
+
+    return 0;
+}

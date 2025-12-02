@@ -1,0 +1,39 @@
+#include <iostream>
+#include <vector>
+using namespace std;
+bool existe(char x, const vector<char> &v) {
+    for (char elemento : v) {
+        if (elemento == x) {
+            return true;
+        }
+    }
+    return false;
+}
+vector<char> interseccion(const vector<char> &A, const vector<char> &B) {
+    vector<char> C;
+
+    for (char a : A) {
+        if (existe(a, B)) {      
+            if (!existe(a, C)) { 
+                C.push_back(a);
+            }
+        }
+    }
+
+    return C;
+}
+
+int main() {
+    vector<char> A = {'k','b','c','a','I','t','e','q','p'};
+    vector<char> B = {'a','m','g','p','I','h','k','n'};
+
+    vector<char> C = interseccion(A, B);
+
+    cout << "C = { ";
+    for (char c : C) {
+        cout << c << " ";
+    }
+    cout << "}";
+
+    return 0;
+}

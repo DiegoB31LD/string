@@ -1,0 +1,37 @@
+#include <iostream>
+#include <vector>
+#include <algorithm> 
+#include <string>
+using namespace std;
+void leerCaracteres(vector<char> &v, int n) {
+    char c;
+    cout << "Ingrese " << n << " caracteres:" << endl;
+
+    for (int i = 0; i < n; i++) {
+        cin >> c;
+        v.push_back(c);
+    }
+}
+string ordenarCadena(vector<char> v) {
+    sort(v.begin(), v.end()); 
+    string resultado = "";
+
+    for (char c : v) {
+        resultado += c; 
+    }
+    return resultado;
+}
+int main() {
+    int n;
+    cout << "Cuantos caracteres desea ingresar?: ";
+    cin >> n;
+
+    vector<char> caracteres;
+    leerCaracteres(caracteres, n);
+
+    string cadenaOrdenada = ordenarCadena(caracteres);
+
+    cout << "Cadena en orden alfabetico: " << cadenaOrdenada << endl;
+
+    return 0;
+}

@@ -1,0 +1,44 @@
+#include <iostream>
+#include <string>
+#include <vector>
+using namespace std;
+void leerPalabras(vector<string> &v, int n) {
+    string palabra;
+    cout << "Ingrese " << n << " palabras:" << endl;
+
+    for (int i = 0; i < n; i++) {
+        cin >> palabra;
+        v.push_back(palabra);
+    }
+}
+string unirPalabras(const vector<string> &v) {
+    string resultado = "";
+
+    for (int i = 0; i < v.size(); i++) {
+        resultado += v[i];
+        if (i != v.size() - 1) {
+            resultado += " ";  
+        }
+    }
+    if (!resultado.empty()) {
+        resultado[0] = toupper(resultado[0]);
+    }
+    resultado += ".";
+
+    return resultado;
+}
+
+int main() {
+    int n;
+    cout << "¿Cuántas palabras desea ingresar?: ";
+    cin >> n;
+
+    vector<string> palabras;
+    leerPalabras(palabras, n);
+
+    string cadenaFinal = unirPalabras(palabras);
+
+    cout << "\nSalida: " << cadenaFinal << endl;
+
+    return 0;
+}
